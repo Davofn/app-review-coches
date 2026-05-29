@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a1f">
+<title>DF CARS — App Pruebas</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --surface2: #eeeee9;
+  --border: #e0ddd8;
+  --border-hover: #c8c5be;
+  --text: #1a1a1f;
+  --text2: #6b6b70;
+  --text3: #8a8a90;
+  --accent: #c82828;
+  --accent-light: rgba(200,40,40,0.08);
+  --accent-text: #c82828;
+  --danger: #c82828;
+  --danger-light: rgba(200,40,40,0.06);
+  --warning: #a07010;
+  --warning-light: #fdf8ea;
+  --success: #1a7a50;
+  --success-light: #eaf5ee;
+  --trip: #6b3a9e;
+  --trip-light: rgba(120,60,160,0.08);
+  --charge: #0a7070;
+  --charge-light: rgba(0,140,140,0.08);
+  --note: #8a6010;
+  --note-light: rgba(200,140,20,0.08);
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.03);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: 76px;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+.header-top {
+  background: #1a1a1f;
+  padding: 18px 20px 14px;
+  position: relative;
+}
+.header-top::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(200,40,40,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-top::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: 20%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(200,40,40,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.header-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  flex-shrink: 0;
+  border: 2px solid rgba(200,40,40,0.4);
+}
+.header-titles {
+  flex: 1;
+}
+.header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #fff;
+  line-height: 1.2;
+}
+.header h1 .brand-df { color: #fff; }
+.header h1 .brand-cars { color: #c82828; }
+.header h1 .brand-sep {
+  color: rgba(255,255,255,0.2);
+  font-weight: 400;
+  margin: 0 2px;
+}
+.header h1 .brand-app {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0;
+}
+.header-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.3px;
+}
+.header-divider {
+  height: 3px;
+  background: linear-gradient(90deg, #c82828 0%, #e04040 40%, transparent 100%);
+}
+
+/* Tab Navigation */
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -1px 3px rgba(0,0,0,0.04);
+}
+.tab-btn {
+  flex: 1;
+  padding: 8px 4px 6px;
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.tab-btn.active { color: var(--accent); }
+.tab-btn svg { width: 22px; height: 22px; }
+
+/* Sections */
+.section { display: none; padding: 16px 20px; }
+.section.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+.card:hover { border-color: var(--border-hover); box-shadow: var(--shadow); }
+.card:active { transform: scale(0.995); }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.card-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-light);
+  color: var(--accent-text);
+}
+.card-meta {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.card-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.card-stat {
+  background: var(--surface2);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+}
+.card-stat-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+.card-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 2px rgba(200, 40, 40, 0.2);
+}
+.btn-primary:hover { background: #a82020; }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+.btn-secondary:hover { background: var(--surface2); border-color: var(--border-hover); }
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}
+
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 90;
+  box-shadow: 0 4px 12px rgba(200, 40, 40, 0.35);
+  transition: all 0.15s;
+}
+.btn-icon:hover { background: #a82020; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(200, 40, 40, 0.4); }
+.btn-icon svg { width: 24px; height: 24px; }
+
+/* Forms */
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text3); }
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px 20px 36px;
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.12);
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  margin: 0 auto 16px;
+}
+.modal h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.2px;
+}
+
+/* Chips */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip:hover { border-color: var(--border-hover); }
+.chip.active {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Photo grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.photo-thumb {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+}
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-thumb .photo-delete {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+.photo-add {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 12px;
+  gap: 4px;
+  transition: border-color 0.2s;
+}
+.photo-add:active { border-color: var(--accent); }
+.photo-add svg { width: 24px; height: 24px; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+  stroke: var(--text3);
+}
+.empty-state p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text2);
+}
+
+/* Type tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.tag-trip { background: var(--trip-light); color: var(--trip); }
+.tag-charge { background: var(--charge-light); color: var(--charge); }
+.tag-note { background: var(--note-light); color: var(--note); }
+
+/* Vehicle selector pill */
+.vehicle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.vehicle-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Delete actions on cards */
+.card-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+.card-action-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  font-size: 14px;
+}
+.card-action-btn:hover { background: var(--surface2); color: var(--text2); }
+
+/* Summary grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.summary-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.summary-value {
+  font-size: 26px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+}
+.summary-label {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 300;
+  opacity: 0;
+  transition: all 0.3s;
+  box-shadow: var(--shadow-md);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Confirm dialog */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.confirm-overlay.active { display: flex; }
+.confirm-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.confirm-box p {
+  margin-bottom: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+}
+.confirm-buttons button { flex: 1; padding: 11px; border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-logo"><span style="color:#c82828;font-weight:700;font-size:15px;font-family:Inter,sans-serif;line-height:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(135deg,#8a8a90 0%,#5a5a60 100%);">DF</span></div>
+      <div class="header-titles">
+        <h1>
+          <span class="brand-df">DF</span>
+          <span class="brand-cars">CARS</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-app">app pruebas</span>
+        </h1>
+        <div class="header-sub" id="headerSub">Sin vehículos registrados</div>
+      </div>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+</div>
+
+<!-- SECTION: Vehicles -->
+<div class="section active" id="sec-vehicles">
+  <div id="vehiclesList">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3-5H9L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2m14 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0M7 17a2 2 0 11-4 0m4 0a2 2 0 10-4 0"/></svg>
+      <p>Aún no has registrado ningún vehículo.<br>Añade el primer coche de prueba.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Log (trips + charges) -->
+<div class="section" id="sec-log">
+  <div id="logVehicleSelect" style="margin-bottom: 16px;"></div>
+  <div id="logList">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <p>Sin registros aún.<br>Añade un trayecto o una carga.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Photos -->
+<div class="section" id="sec-photos">
+  <div id="photosVehicleSelect" style="margin-bottom: 16px;"></div>
+  <div id="photosList">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <p>Sin fotos aún.<br>Captura detalles de cada prueba.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: Summary -->
+<div class="section" id="sec-summary">
+  <div id="summaryVehicleSelect" style="margin-bottom: 16px;"></div>
+  <div id="summaryContent">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <p>Aquí verás el resumen de cada vehículo probado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="btn-icon" id="fabBtn" onclick="openAddMenu()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<!-- Tab bar -->
+<div class="tab-bar">
+  <button class="tab-btn active" data-tab="vehicles">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3-5H9L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2m14 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0M7 17a2 2 0 11-4 0m4 0a2 2 0 10-4 0"/></svg>
+    Coches
+  </button>
+  <button class="tab-btn" data-tab="log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+    Registros
+  </button>
+  <button class="tab-btn" data-tab="photos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    Fotos
+  </button>
+  <button class="tab-btn" data-tab="summary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+    Resumen
+  </button>
+</div>
+
+<!-- MODAL: Add Menu -->
+<div class="modal-overlay" id="modalAddMenu">
+  <div class="modal" style="padding-bottom: 30px;">
+    <div class="modal-handle"></div>
+    <h2>Nuevo registro</h2>
+    <button class="btn-secondary" style="margin-bottom: 10px;" onclick="closeAllModals();openModal('modalVehicle')">🚗 Nuevo vehículo</button>
+    <button class="btn-secondary" style="margin-bottom: 10px;" onclick="closeAllModals();openModal('modalTrip')">🛣️ Trayecto</button>
+    <button class="btn-secondary" style="margin-bottom: 10px;" onclick="closeAllModals();openModal('modalCharge')">⚡ Sesión de carga</button>
+    <button class="btn-secondary" onclick="closeAllModals();openModal('modalNote')">📝 Nota / Impresión</button>
+  </div>
+</div>
+
+<!-- MODAL: New Vehicle -->
+<div class="modal-overlay" id="modalVehicle">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>Nuevo vehículo</h2>
+    <div class="form-group">
+      <label class="form-label">Marca</label>
+      <input class="form-input" id="vBrand" placeholder="Ej: Tesla, Hyundai, BYD...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Modelo / Versión</label>
+      <input class="form-input" id="vModel" placeholder="Ej: Model 3 Long Range">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Batería bruta (kWh)</label>
+        <input class="form-input" id="vBattGross" type="number" step="0.1" placeholder="Ej: 78.1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Batería neta (kWh)</label>
+        <input class="form-input" id="vBattNet" type="number" step="0.1" placeholder="Ej: 75">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">km del coche</label>
+        <input class="form-input" id="vKm" type="number" placeholder="Ej: 12500">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SOH (%) <span style="font-size:10px;font-weight:400;text-transform:none;">(opcional)</span></label>
+        <input class="form-input" id="vSOH" type="number" step="0.1" placeholder="Ej: 97">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Neumáticos</label>
+      <input class="form-input" id="vTires" placeholder="Ej: 235/45 R18 Michelin Pilot Sport">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Potencia (CV)</label>
+      <input class="form-input" id="vPowerCV" type="number" placeholder="Ej: 204">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Consumo WLTP (kWh/100km)</label>
+      <input class="form-input" id="vWLTP" type="number" step="0.1" placeholder="Ej: 14.6">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas del vehículo</label>
+      <textarea class="form-textarea" id="vNotes" placeholder="Color, extras, modo de conducción por defecto..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveVehicle()">Guardar vehículo</button>
+  </div>
+</div>
+
+<!-- MODAL: New Trip -->
+<div class="modal-overlay" id="modalTrip">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>🛣️ Nuevo trayecto</h2>
+    <div class="form-group">
+      <label class="form-label">Vehículo</label>
+      <select class="form-select" id="tVehicle"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fecha</label>
+      <input class="form-input" id="tDate" type="date">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">SOC inicio (%)</label>
+        <input class="form-input" id="tSOCstart" type="number" step="1" placeholder="85">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SOC fin (%)</label>
+        <input class="form-input" id="tSOCend" type="number" step="1" placeholder="42">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Km inicio</label>
+        <input class="form-input" id="tKmStart" type="number" placeholder="12500">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Km fin</label>
+        <input class="form-input" id="tKmEnd" type="number" placeholder="12680">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Consumo marcador (kWh/100km)</label>
+      <input class="form-input" id="tConsDisplay" type="number" step="0.1" placeholder="15.3">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo de vía</label>
+      <div class="chip-group" id="tRoadType">
+        <div class="chip" data-val="urbano" onclick="toggleChip(this)">Urbano</div>
+        <div class="chip" data-val="carretera" onclick="toggleChip(this)">Carretera</div>
+        <div class="chip" data-val="autovía" onclick="toggleChip(this)">Autovía</div>
+        <div class="chip" data-val="mixto" onclick="toggleChip(this)">Mixto</div>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="form-label">Vel. media</label>
+        <input class="form-input" id="tSpeed" type="number" placeholder="km/h">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Temp. (°C)</label>
+        <input class="form-input" id="tTemp" type="number" step="0.5" placeholder="22">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Ocupantes</label>
+        <input class="form-input" id="tPax" type="number" placeholder="2">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Clima / Condiciones</label>
+      <div class="chip-group" id="tWeather">
+        <div class="chip" data-val="soleado" onclick="toggleChip(this)">☀️ Sol</div>
+        <div class="chip" data-val="nublado" onclick="toggleChip(this)">☁️ Nubes</div>
+        <div class="chip" data-val="lluvia" onclick="toggleChip(this)">🌧️ Lluvia</div>
+        <div class="chip" data-val="viento" onclick="toggleChip(this)">💨 Viento</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Climatización</label>
+      <div class="chip-group" id="tAC">
+        <div class="chip" data-val="off" onclick="toggleChipSingle(this, 'tAC')">Off</div>
+        <div class="chip" data-val="ac" onclick="toggleChipSingle(this, 'tAC')">A/C</div>
+        <div class="chip" data-val="calef" onclick="toggleChipSingle(this, 'tAC')">Calef.</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Modo conducción</label>
+      <input class="form-input" id="tDriveMode" placeholder="Ej: Eco, Normal, Sport...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Regeneración</label>
+      <input class="form-input" id="tRegen" placeholder="Ej: Nivel 3, One Pedal, Bajo...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas del trayecto</label>
+      <textarea class="form-textarea" id="tNotes" placeholder="Impresiones, incidencias, observaciones..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveTrip()">Guardar trayecto</button>
+  </div>
+</div>
+
+<!-- MODAL: New Charge -->
+<div class="modal-overlay" id="modalCharge">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>⚡ Sesión de carga</h2>
+    <div class="form-group">
+      <label class="form-label">Vehículo</label>
+      <select class="form-select" id="cVehicle"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Fecha</label>
+      <input class="form-input" id="cDate" type="date">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tipo de carga</label>
+      <div class="chip-group" id="cType">
+        <div class="chip" data-val="AC" onclick="toggleChipSingle(this, 'cType')">AC</div>
+        <div class="chip" data-val="DC" onclick="toggleChipSingle(this, 'cType')">DC</div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">SOC inicio (%)</label>
+        <input class="form-input" id="cSOCstart" type="number" step="1" placeholder="15">
+      </div>
+      <div class="form-group">
+        <label class="form-label">SOC fin (%)</label>
+        <input class="form-input" id="cSOCend" type="number" step="1" placeholder="80">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">kWh entregados <span style="font-size:10px;font-weight:400;text-transform:none;color:var(--accent)">(auto)</span></label>
+        <input class="form-input" id="cKwh" type="number" step="0.1" placeholder="38.5">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tiempo (min)</label>
+        <input class="form-input" id="cTime" type="number" placeholder="32">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Potencia máx (kW)</label>
+        <input class="form-input" id="cPowerMax" type="number" step="0.1" placeholder="150">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Potencia cargador (kW)</label>
+        <input class="form-input" id="cChargerPower" type="number" step="0.1" placeholder="180">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Operador / Red</label>
+      <input class="form-input" id="cOperator" placeholder="Ej: Iberdrola, Repsol, Wenea...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Temp. batería (°C)</label>
+      <input class="form-input" id="cBattTemp" type="number" step="0.5" placeholder="28">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Notas de carga</label>
+      <textarea class="form-textarea" id="cNotes" placeholder="Curva de carga, problemas, ubicación..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveCharge()">Guardar carga</button>
+  </div>
+</div>
+
+<!-- MODAL: New Note -->
+<div class="modal-overlay" id="modalNote">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>📝 Nota / Impresión</h2>
+    <div class="form-group">
+      <label class="form-label">Vehículo</label>
+      <select class="form-select" id="nVehicle"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Categoría</label>
+      <div class="chip-group" id="nCategory">
+        <div class="chip" data-val="conducción" onclick="toggleChipSingle(this, 'nCategory')">Conducción</div>
+        <div class="chip" data-val="confort" onclick="toggleChipSingle(this, 'nCategory')">Confort</div>
+        <div class="chip" data-val="tecnología" onclick="toggleChipSingle(this, 'nCategory')">Tecnología</div>
+        <div class="chip" data-val="diseño" onclick="toggleChipSingle(this, 'nCategory')">Diseño</div>
+        <div class="chip" data-val="maletero" onclick="toggleChipSingle(this, 'nCategory')">Maletero</div>
+        <div class="chip" data-val="otro" onclick="toggleChipSingle(this, 'nCategory')">Otro</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nota</label>
+      <textarea class="form-textarea" id="nText" placeholder="Tus impresiones, observaciones, cosas a mencionar en el vídeo..." style="min-height:120px;"></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveNote()">Guardar nota</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Photo -->
+<div class="modal-overlay" id="modalPhoto">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2>📸 Añadir foto</h2>
+    <div class="form-group">
+      <label class="form-label">Vehículo</label>
+      <select class="form-select" id="pVehicle"></select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Foto</label>
+      <input type="file" id="pFile" accept="image/*" capture="environment" class="form-input" style="padding:10px;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción</label>
+      <input class="form-input" id="pCaption" placeholder="Ej: Cuadro de consumo, maletero, cargador...">
+    </div>
+    <button class="btn-primary" onclick="savePhoto()">Guardar foto</button>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <p id="confirmText">¿Eliminar este registro?</p>
+    <div class="confirm-buttons">
+      <button class="btn-secondary" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn-primary" style="background:var(--danger);" id="confirmBtn">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== SUPABASE CONFIG ==========
+const SUPABASE_URL = 'https://fzsioxqmpjmunaszrjdl.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ6c2lveHFtcGptdW5hc3pyamRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMjgwNTEsImV4cCI6MjA4ODkwNDA1MX0.-ZUFna_TyVBNAUfgRqaJGn0siq-DIiHcCgK5h1uf6jY';
+
+const TABLES = {
+  vehicles: 'test_vehicles',
+  trips: 'test_trips',
+  charges: 'test_charges',
+  notes: 'test_notes',
+  photos: 'test_photos'
+};
+
+// Local cache
+const cache = { vehicles: [], trips: [], charges: [], notes: [], photos: [] };
+
+// Supabase REST helpers
+async function sbFetch(table, method, body, id) {
+  let url = `${SUPABASE_URL}/rest/v1/${table}`;
+  const headers = {
+    'apikey': SUPABASE_KEY,
+    'Authorization': `Bearer ${SUPABASE_KEY}`,
+    'Content-Type': 'application/json',
+    'Prefer': method === 'POST' ? 'return=representation' : (method === 'PATCH' ? 'return=representation' : 'return=minimal')
+  };
+  if (method === 'GET') {
+    url += '?order=created_at.desc';
+  } else if (id && (method === 'PATCH' || method === 'DELETE')) {
+    url += `?id=eq.${id}`;
+  }
+  const opts = { method, headers };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  if (!res.ok) {
+    const err = await res.text();
+    console.error(`Supabase ${method} ${table} error:`, err);
+    throw new Error(err);
+  }
+  if (method === 'DELETE') return null;
+  return res.json();
+}
+
+async function loadAll() {
+  try {
+    const [v, t, c, n, p] = await Promise.all([
+      sbFetch(TABLES.vehicles, 'GET'),
+      sbFetch(TABLES.trips, 'GET'),
+      sbFetch(TABLES.charges, 'GET'),
+      sbFetch(TABLES.notes, 'GET'),
+      sbFetch(TABLES.photos, 'GET')
+    ]);
+    cache.vehicles = v.map(mapVehicleFromDb);
+    cache.trips = t.map(mapTripFromDb);
+    cache.charges = c.map(mapChargeFromDb);
+    cache.notes = n.map(mapNoteFromDb);
+    cache.photos = p.map(mapPhotoFromDb);
+  } catch (e) {
+    console.error('Error loading data:', e);
+    showToast('Error al cargar datos');
+  }
+  refreshAll();
+}
+
+// DB <-> App field mapping
+function mapVehicleToDb(v) {
+  return { id: v.id, brand: v.brand, model: v.model, batt_gross: v.battGross, batt_net: v.battNet, km: v.km, soh: v.soh, tires: v.tires, power_cv: v.powerCV, wltp: v.wltp, notes: v.notes, created_at: v.createdAt };
+}
+function mapVehicleFromDb(r) {
+  return { id: r.id, brand: r.brand, model: r.model, battGross: r.batt_gross, battNet: r.batt_net, km: r.km, soh: r.soh, tires: r.tires, powerCV: r.power_cv, wltp: r.wltp, notes: r.notes, createdAt: r.created_at };
+}
+function mapTripToDb(t) {
+  return { id: t.id, vehicle_id: t.vehicleId, date: t.date || null, soc_start: t.socStart, soc_end: t.socEnd, km_start: t.kmStart, km_end: t.kmEnd, cons_display: t.consDisplay, cons_real: t.consReal, road_type: t.roadType, speed: t.speed, temp: t.temp, pax: t.pax, weather: t.weather, ac: t.ac, drive_mode: t.driveMode, regen: t.regen, notes: t.notes, created_at: t.createdAt };
+}
+function mapTripFromDb(r) {
+  return { id: r.id, vehicleId: r.vehicle_id, date: r.date, socStart: r.soc_start, socEnd: r.soc_end, kmStart: r.km_start, kmEnd: r.km_end, consDisplay: r.cons_display, consReal: r.cons_real, roadType: r.road_type, speed: r.speed, temp: r.temp, pax: r.pax, weather: r.weather, ac: r.ac, driveMode: r.drive_mode, regen: r.regen, notes: r.notes, createdAt: r.created_at };
+}
+function mapChargeToDb(c) {
+  return { id: c.id, vehicle_id: c.vehicleId, date: c.date || null, type: c.type, soc_start: c.socStart, soc_end: c.socEnd, kwh: c.kwh, time_min: c.time, power_max: c.powerMax, charger_power: c.chargerPower, operator: c.operator, batt_temp: c.battTemp, notes: c.notes, created_at: c.createdAt };
+}
+function mapChargeFromDb(r) {
+  return { id: r.id, vehicleId: r.vehicle_id, date: r.date, type: r.type, socStart: r.soc_start, socEnd: r.soc_end, kwh: r.kwh, time: r.time_min, powerMax: r.power_max, chargerPower: r.charger_power, operator: r.operator, battTemp: r.batt_temp, notes: r.notes, createdAt: r.created_at };
+}
+function mapNoteToDb(n) {
+  return { id: n.id, vehicle_id: n.vehicleId, category: n.category, text: n.text, created_at: n.createdAt };
+}
+function mapNoteFromDb(r) {
+  return { id: r.id, vehicleId: r.vehicle_id, category: r.category, text: r.text, createdAt: r.created_at };
+}
+function mapPhotoToDb(p) {
+  return { id: p.id, vehicle_id: p.vehicleId, data: p.data, caption: p.caption, created_at: p.createdAt };
+}
+function mapPhotoFromDb(r) {
+  return { id: r.id, vehicleId: r.vehicle_id, data: r.data, caption: r.caption, createdAt: r.created_at };
+}
+
+// Sync getData from cache
+function getData(type) { return cache[type] || []; }
+
+// ========== TABS ==========
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sec-' + btn.dataset.tab).classList.add('active');
+    refreshAll();
+  });
+});
+
+// ========== MODALS ==========
+function openModal(id) {
+  populateVehicleSelects();
+  document.getElementById(id).classList.add('active');
+  // Set default date
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('#' + id + ' input[type="date"]').forEach(d => { if (!d.value) d.value = today; });
+}
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+  // Reset titles after closing (delay to avoid interfering with save)
+  setTimeout(() => {
+    editingId = null;
+    editingType = null;
+    document.querySelector('#modalVehicle h2').textContent = 'Nuevo vehículo';
+    document.querySelector('#modalVehicle .btn-primary').textContent = 'Guardar vehículo';
+    document.querySelector('#modalTrip h2').textContent = '🛣️ Nuevo trayecto';
+    document.querySelector('#modalTrip .btn-primary').textContent = 'Guardar trayecto';
+    document.querySelector('#modalCharge h2').textContent = '⚡ Sesión de carga';
+    document.querySelector('#modalCharge .btn-primary').textContent = 'Guardar carga';
+    document.querySelector('#modalNote h2').textContent = '📝 Nota / Impresión';
+    document.querySelector('#modalNote .btn-primary').textContent = 'Guardar nota';
+  }, 300);
+}
+function openAddMenu() { openModal('modalAddMenu'); }
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeAllModals(); });
+});
+
+// ========== TOAST ==========
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ========== CONFIRM ==========
+let confirmCallback = null;
+function showConfirm(text, cb) {
+  document.getElementById('confirmText').textContent = text;
+  confirmCallback = cb;
+  document.getElementById('confirmOverlay').classList.add('active');
+}
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('active');
+  confirmCallback = null;
+}
+document.getElementById('confirmBtn').addEventListener('click', () => {
+  if (confirmCallback) confirmCallback();
+  closeConfirm();
+});
+
+// ========== CHIPS ==========
+function toggleChip(el) { el.classList.toggle('active'); }
+function toggleChipSingle(el, groupId) {
+  document.querySelectorAll('#' + groupId + ' .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+function getActiveChips(groupId) {
+  return Array.from(document.querySelectorAll('#' + groupId + ' .chip.active')).map(c => c.dataset.val);
+}
+function getActiveChipSingle(groupId) {
+  const a = document.querySelector('#' + groupId + ' .chip.active');
+  return a ? a.dataset.val : '';
+}
+
+// ========== VEHICLE SELECTS ==========
+function populateVehicleSelects() {
+  const vehicles = getData('vehicles');
+  ['tVehicle', 'cVehicle', 'nVehicle', 'pVehicle'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    sel.innerHTML = vehicles.length === 0
+      ? '<option value="">-- Añade un vehículo primero --</option>'
+      : vehicles.map(v => `<option value="${v.id}">${v.brand} ${v.model}</option>`).join('');
+  });
+}
+
+// ========== SAVE FUNCTIONS ==========
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+// Editing state
+let editingId = null;
+let editingType = null;
+
+function setChipValue(groupId, val) {
+  document.querySelectorAll('#' + groupId + ' .chip').forEach(c => c.classList.remove('active'));
+  if (val) {
+    const chip = document.querySelector('#' + groupId + ' .chip[data-val="' + val + '"]');
+    if (chip) chip.classList.add('active');
+  }
+}
+function setChipValues(groupId, vals) {
+  document.querySelectorAll('#' + groupId + ' .chip').forEach(c => c.classList.remove('active'));
+  if (vals && vals.length) {
+    vals.forEach(val => {
+      const chip = document.querySelector('#' + groupId + ' .chip[data-val="' + val + '"]');
+      if (chip) chip.classList.add('active');
+    });
+  }
+}
+
+// ========== EDIT OPENERS ==========
+function editVehicle(id) {
+  const v = getData('vehicles').find(x => x.id === id);
+  if (!v) return;
+  editingId = id; editingType = 'vehicle';
+  populateVehicleSelects();
+  document.getElementById('vBrand').value = v.brand || '';
+  document.getElementById('vModel').value = v.model || '';
+  document.getElementById('vBattGross').value = v.battGross || '';
+  document.getElementById('vBattNet').value = v.battNet || '';
+  document.getElementById('vKm').value = v.km || '';
+  document.getElementById('vSOH').value = v.soh || '';
+  document.getElementById('vTires').value = v.tires || '';
+  document.getElementById('vPowerCV').value = v.powerCV || '';
+  document.getElementById('vWLTP').value = v.wltp || '';
+  document.getElementById('vNotes').value = v.notes || '';
+  document.querySelector('#modalVehicle h2').textContent = '✏️ Editar vehículo';
+  document.querySelector('#modalVehicle .btn-primary').textContent = 'Actualizar vehículo';
+  document.getElementById('modalVehicle').classList.add('active');
+}
+
+function editTrip(id) {
+  const t = getData('trips').find(x => x.id === id);
+  if (!t) return;
+  editingId = id; editingType = 'trip';
+  populateVehicleSelects();
+  document.getElementById('tVehicle').value = t.vehicleId || '';
+  document.getElementById('tDate').value = t.date || '';
+  document.getElementById('tSOCstart').value = t.socStart ?? '';
+  document.getElementById('tSOCend').value = t.socEnd ?? '';
+  document.getElementById('tKmStart').value = t.kmStart ?? '';
+  document.getElementById('tKmEnd').value = t.kmEnd ?? '';
+  document.getElementById('tConsDisplay').value = t.consDisplay || '';
+  document.getElementById('tSpeed').value = t.speed || '';
+  document.getElementById('tTemp').value = t.temp ?? '';
+  document.getElementById('tPax').value = t.pax || '';
+  document.getElementById('tDriveMode').value = t.driveMode || '';
+  document.getElementById('tRegen').value = t.regen || '';
+  document.getElementById('tNotes').value = t.notes || '';
+  setChipValues('tRoadType', t.roadType);
+  setChipValues('tWeather', t.weather);
+  setChipValue('tAC', t.ac);
+  document.querySelector('#modalTrip h2').textContent = '✏️ Editar trayecto';
+  document.querySelector('#modalTrip .btn-primary').textContent = 'Actualizar trayecto';
+  document.getElementById('modalTrip').classList.add('active');
+}
+
+function editCharge(id) {
+  const c = getData('charges').find(x => x.id === id);
+  if (!c) return;
+  editingId = id; editingType = 'charge';
+  populateVehicleSelects();
+  document.getElementById('cVehicle').value = c.vehicleId || '';
+  document.getElementById('cDate').value = c.date || '';
+  document.getElementById('cSOCstart').value = c.socStart ?? '';
+  document.getElementById('cSOCend').value = c.socEnd ?? '';
+  document.getElementById('cKwh').value = c.kwh || '';
+  document.getElementById('cTime').value = c.time || '';
+  document.getElementById('cPowerMax').value = c.powerMax || '';
+  document.getElementById('cChargerPower').value = c.chargerPower || '';
+  document.getElementById('cOperator').value = c.operator || '';
+  document.getElementById('cBattTemp').value = c.battTemp ?? '';
+  document.getElementById('cNotes').value = c.notes || '';
+  setChipValue('cType', c.type);
+  document.querySelector('#modalCharge h2').textContent = '✏️ Editar carga';
+  document.querySelector('#modalCharge .btn-primary').textContent = 'Actualizar carga';
+  document.getElementById('modalCharge').classList.add('active');
+}
+
+function editNote(id) {
+  const n = getData('notes').find(x => x.id === id);
+  if (!n) return;
+  editingId = id; editingType = 'note';
+  populateVehicleSelects();
+  document.getElementById('nVehicle').value = n.vehicleId || '';
+  document.getElementById('nText').value = n.text || '';
+  setChipValue('nCategory', n.category);
+  document.querySelector('#modalNote h2').textContent = '✏️ Editar nota';
+  document.querySelector('#modalNote .btn-primary').textContent = 'Actualizar nota';
+  document.getElementById('modalNote').classList.add('active');
+}
+
+function resetEditState() {
+  editingId = null;
+  editingType = null;
+  document.querySelector('#modalVehicle h2').textContent = 'Nuevo vehículo';
+  document.querySelector('#modalVehicle .btn-primary').textContent = 'Guardar vehículo';
+  document.querySelector('#modalTrip h2').textContent = '🛣️ Nuevo trayecto';
+  document.querySelector('#modalTrip .btn-primary').textContent = 'Guardar trayecto';
+  document.querySelector('#modalCharge h2').textContent = '⚡ Sesión de carga';
+  document.querySelector('#modalCharge .btn-primary').textContent = 'Guardar carga';
+  document.querySelector('#modalNote h2').textContent = '📝 Nota / Impresión';
+  document.querySelector('#modalNote .btn-primary').textContent = 'Guardar nota';
+}
+
+function saveVehicle() {
+  const brand = document.getElementById('vBrand').value.trim();
+  const model = document.getElementById('vModel').value.trim();
+  if (!brand || !model) { showToast('Marca y modelo son obligatorios'); return; }
+  const vehicles = getData('vehicles');
+  const isEdit = editingId && editingType === 'vehicle';
+  const record = {
+    id: isEdit ? editingId : genId(),
+    brand, model,
+    battGross: parseFloat(document.getElementById('vBattGross').value) || null,
+    battNet: parseFloat(document.getElementById('vBattNet').value) || null,
+    km: parseInt(document.getElementById('vKm').value) || null,
+    soh: parseFloat(document.getElementById('vSOH').value) || null,
+    tires: document.getElementById('vTires').value.trim(),
+    powerCV: parseInt(document.getElementById('vPowerCV').value) || null,
+    wltp: parseFloat(document.getElementById('vWLTP').value) || null,
+    notes: document.getElementById('vNotes').value.trim(),
+    createdAt: isEdit ? (vehicles.find(v => v.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+  };
+  closeAllModals();
+  clearForm('modalVehicle');
+  resetEditState();
+  // Update cache immediately for UI
+  if (isEdit) {
+    const idx = cache.vehicles.findIndex(v => v.id === record.id);
+    if (idx !== -1) cache.vehicles[idx] = record;
+  } else {
+    cache.vehicles.unshift(record);
+  }
+  refreshAll();
+  showToast(isEdit ? 'Vehículo actualizado' : 'Vehículo guardado');
+  // Persist to Supabase
+  const dbRec = mapVehicleToDb(record);
+  (isEdit ? sbFetch(TABLES.vehicles, 'PATCH', dbRec, record.id) : sbFetch(TABLES.vehicles, 'POST', dbRec))
+    .catch(e => showToast('Error al guardar en servidor'));
+}
+
+function saveTrip() {
+  const vehicleId = document.getElementById('tVehicle').value;
+  if (!vehicleId) { showToast('Selecciona un vehículo'); return; }
+  const socStart = parseFloat(document.getElementById('tSOCstart').value);
+  const socEnd = parseFloat(document.getElementById('tSOCend').value);
+  const kmStart = parseFloat(document.getElementById('tKmStart').value);
+  const kmEnd = parseFloat(document.getElementById('tKmEnd').value);
+  const vehicle = getData('vehicles').find(v => v.id === vehicleId);
+  let realCons = null;
+  if (vehicle && vehicle.battNet && !isNaN(socStart) && !isNaN(socEnd) && !isNaN(kmStart) && !isNaN(kmEnd) && kmEnd > kmStart) {
+    const kwhUsed = vehicle.battNet * (socStart - socEnd) / 100;
+    realCons = Math.round((kwhUsed / (kmEnd - kmStart)) * 1000) / 10;
+  }
+  const isEdit = editingId && editingType === 'trip';
+  const record = {
+    id: isEdit ? editingId : genId(),
+    vehicleId, date: document.getElementById('tDate').value,
+    socStart, socEnd, kmStart, kmEnd,
+    consDisplay: parseFloat(document.getElementById('tConsDisplay').value) || null,
+    consReal: realCons, roadType: getActiveChips('tRoadType'),
+    speed: parseInt(document.getElementById('tSpeed').value) || null,
+    temp: parseFloat(document.getElementById('tTemp').value) || null,
+    pax: parseInt(document.getElementById('tPax').value) || null,
+    weather: getActiveChips('tWeather'), ac: getActiveChipSingle('tAC'),
+    driveMode: document.getElementById('tDriveMode').value.trim(),
+    regen: document.getElementById('tRegen').value.trim(),
+    notes: document.getElementById('tNotes').value.trim(),
+    createdAt: isEdit ? (cache.trips.find(t => t.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+  };
+  closeAllModals(); clearForm('modalTrip'); resetEditState();
+  if (isEdit) { const idx = cache.trips.findIndex(t => t.id === record.id); if (idx !== -1) cache.trips[idx] = record; }
+  else { cache.trips.unshift(record); }
+  refreshAll();
+  showToast(isEdit ? 'Trayecto actualizado' : 'Trayecto guardado');
+  const dbRec = mapTripToDb(record);
+  (isEdit ? sbFetch(TABLES.trips, 'PATCH', dbRec, record.id) : sbFetch(TABLES.trips, 'POST', dbRec))
+    .catch(e => showToast('Error al guardar en servidor'));
+}
+
+function saveCharge() {
+  const vehicleId = document.getElementById('cVehicle').value;
+  if (!vehicleId) { showToast('Selecciona un vehículo'); return; }
+  const isEdit = editingId && editingType === 'charge';
+  const record = {
+    id: isEdit ? editingId : genId(), vehicleId,
+    date: document.getElementById('cDate').value, type: getActiveChipSingle('cType'),
+    socStart: parseFloat(document.getElementById('cSOCstart').value) || null,
+    socEnd: parseFloat(document.getElementById('cSOCend').value) || null,
+    kwh: parseFloat(document.getElementById('cKwh').value) || null,
+    time: parseInt(document.getElementById('cTime').value) || null,
+    powerMax: parseFloat(document.getElementById('cPowerMax').value) || null,
+    chargerPower: parseFloat(document.getElementById('cChargerPower').value) || null,
+    operator: document.getElementById('cOperator').value.trim(),
+    battTemp: parseFloat(document.getElementById('cBattTemp').value) || null,
+    notes: document.getElementById('cNotes').value.trim(),
+    createdAt: isEdit ? (cache.charges.find(c => c.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+  };
+  closeAllModals(); clearForm('modalCharge'); resetEditState();
+  if (isEdit) { const idx = cache.charges.findIndex(c => c.id === record.id); if (idx !== -1) cache.charges[idx] = record; }
+  else { cache.charges.unshift(record); }
+  refreshAll();
+  showToast(isEdit ? 'Carga actualizada' : 'Carga guardada');
+  const dbRec = mapChargeToDb(record);
+  (isEdit ? sbFetch(TABLES.charges, 'PATCH', dbRec, record.id) : sbFetch(TABLES.charges, 'POST', dbRec))
+    .catch(e => showToast('Error al guardar en servidor'));
+}
+
+function saveNote() {
+  const vehicleId = document.getElementById('nVehicle').value;
+  if (!vehicleId) { showToast('Selecciona un vehículo'); return; }
+  const text = document.getElementById('nText').value.trim();
+  if (!text) { showToast('Escribe algo en la nota'); return; }
+  const isEdit = editingId && editingType === 'note';
+  const record = {
+    id: isEdit ? editingId : genId(), vehicleId,
+    category: getActiveChipSingle('nCategory'), text,
+    createdAt: isEdit ? (cache.notes.find(n => n.id === editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+  };
+  closeAllModals(); clearForm('modalNote'); resetEditState();
+  if (isEdit) { const idx = cache.notes.findIndex(n => n.id === record.id); if (idx !== -1) cache.notes[idx] = record; }
+  else { cache.notes.unshift(record); }
+  refreshAll();
+  showToast(isEdit ? 'Nota actualizada' : 'Nota guardada');
+  const dbRec = mapNoteToDb(record);
+  (isEdit ? sbFetch(TABLES.notes, 'PATCH', dbRec, record.id) : sbFetch(TABLES.notes, 'POST', dbRec))
+    .catch(e => showToast('Error al guardar en servidor'));
+}
+
+function savePhoto() {
+  const vehicleId = document.getElementById('pVehicle').value;
+  if (!vehicleId) { showToast('Selecciona un vehículo'); return; }
+  const fileInput = document.getElementById('pFile');
+  if (!fileInput.files[0]) { showToast('Selecciona una foto'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    // Resize for storage
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 800;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = h * maxW / w; w = maxW; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+      const record = {
+        id: genId(), vehicleId, data: dataUrl,
+        caption: document.getElementById('pCaption').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      cache.photos.unshift(record);
+      closeAllModals(); clearForm('modalPhoto');
+      showToast('Foto guardada');
+      refreshAll();
+      sbFetch(TABLES.photos, 'POST', mapPhotoToDb(record))
+        .catch(e => showToast('Error al guardar foto en servidor'));
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+}
+
+function clearForm(modalId) {
+  const modal = document.getElementById(modalId);
+  modal.querySelectorAll('input:not([type="date"]), textarea').forEach(i => i.value = '');
+  modal.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+}
+
+// ========== DELETE FUNCTIONS ==========
+function deleteRecord(type, id, label) {
+  showConfirm(`¿Eliminar ${label}?`, () => {
+    cache[type] = cache[type].filter(r => r.id !== id);
+    showToast(`${label} eliminado`);
+    refreshAll();
+    sbFetch(TABLES[type], 'DELETE', null, id)
+      .catch(e => showToast('Error al eliminar en servidor'));
+  });
+}
+
+// ========== RENDER FUNCTIONS ==========
+function getVehicleName(id) {
+  const v = getData('vehicles').find(v => v.id === id);
+  return v ? `${v.brand} ${v.model}` : 'Desconocido';
+}
+
+function renderVehicles() {
+  const vehicles = getData('vehicles');
+  const container = document.getElementById('vehiclesList');
+  if (vehicles.length === 0) {
+    container.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-3-5H9L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2m14 0a2 2 0 11-4 0m4 0a2 2 0 10-4 0M7 17a2 2 0 11-4 0m4 0a2 2 0 10-4 0"/></svg><p>Aún no has registrado ningún vehículo.<br>Pulsa + para añadir uno.</p></div>`;
+    document.getElementById('headerSub').textContent = 'Sin vehículos registrados';
+    return;
+  }
+  document.getElementById('headerSub').textContent = `${vehicles.length} vehículo${vehicles.length > 1 ? 's' : ''} registrado${vehicles.length > 1 ? 's' : ''}`;
+
+  container.innerHTML = vehicles.map(v => {
+    const trips = getData('trips').filter(t => t.vehicleId === v.id);
+    const charges = getData('charges').filter(c => c.vehicleId === v.id);
+    const notes = getData('notes').filter(n => n.vehicleId === v.id);
+    return `
+      <div class="card" onclick="editVehicle('${v.id}')" style="cursor:pointer;">
+        <div class="card-header">
+          <div class="card-title">${v.brand} ${v.model}</div>
+          <div class="card-badge">${trips.length}T ${charges.length}C ${notes.length}N</div>
+        </div>
+        <div class="card-meta">
+          ${v.battNet ? `Batería: ${v.battNet} kWh neta` : ''}${v.battGross ? ` (${v.battGross} bruta)` : ''}
+          ${v.powerCV ? `<br>Potencia: ${v.powerCV} CV` : ''}
+          ${v.wltp ? `<br>WLTP: ${v.wltp} kWh/100km` : ''}
+          ${v.km ? `<br>Km: ${v.km.toLocaleString('es-ES')}` : ''}
+          ${v.soh ? ` · SOH: ${v.soh}%` : ''}
+          ${v.tires ? `<br>Neum.: ${v.tires}` : ''}
+          ${v.notes ? `<br><em style="color:var(--text2)">${v.notes}</em>` : ''}
+        </div>
+        <div class="card-actions">
+          <button class="card-action-btn" onclick="event.stopPropagation();editVehicle('${v.id}')" title="Editar">✏️</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();deleteRecord('vehicles','${v.id}','este vehículo')" title="Eliminar">🗑️</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderLog() {
+  const vehicles = getData('vehicles');
+  const trips = getData('trips');
+  const charges = getData('charges');
+  const notes = getData('notes');
+
+  // Vehicle filter - preserve current selection
+  const filterContainer = document.getElementById('logVehicleSelect');
+  const currentFilter = document.getElementById('logFilter')?.value || 'all';
+  if (vehicles.length > 0) {
+    filterContainer.innerHTML = `<select class="form-select" id="logFilter" onchange="renderLog()">
+      <option value="all"${currentFilter === 'all' ? ' selected' : ''}>Todos los vehículos</option>
+      ${vehicles.map(v => `<option value="${v.id}"${currentFilter === v.id ? ' selected' : ''}>${v.brand} ${v.model}</option>`).join('')}
+    </select>`;
+  } else {
+    filterContainer.innerHTML = '';
+  }
+
+  const filter = document.getElementById('logFilter')?.value || 'all';
+  const all = [
+    ...trips.map(t => ({...t, _type: 'trip'})),
+    ...charges.map(c => ({...c, _type: 'charge'})),
+    ...notes.map(n => ({...n, _type: 'note'}))
+  ]
+    .filter(r => filter === 'all' || r.vehicleId === filter)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const container = document.getElementById('logList');
+  if (all.length === 0) {
+    container.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg><p>Sin registros aún.<br>Pulsa + para añadir uno.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = all.map(r => {
+    if (r._type === 'trip') {
+      const km = (r.kmEnd && r.kmStart) ? r.kmEnd - r.kmStart : null;
+      const vehicle = getData('vehicles').find(v => v.id === r.vehicleId);
+      const wltp = vehicle?.wltp;
+      let consCompare = '';
+      if (r.consReal && r.consDisplay) {
+        const diff = ((r.consReal - r.consDisplay) / r.consDisplay * 100).toFixed(1);
+        const sign = diff > 0 ? '+' : '';
+        consCompare = `<div style="margin-top:8px;padding:8px 10px;background:var(--surface2);border-radius:var(--radius-sm);font-size:13px;">
+          <span style="color:var(--text2)">Real vs coche:</span> <strong style="color:${diff > 0 ? 'var(--danger)' : 'var(--accent)'}">${sign}${diff}%</strong>
+          ${wltp ? ` · <span style="color:var(--text2)">vs WLTP (${wltp}):</span> <strong style="color:${r.consReal > wltp ? 'var(--danger)' : 'var(--accent)'}"> ${r.consReal > wltp ? '+' : ''}${((r.consReal - wltp) / wltp * 100).toFixed(1)}%</strong>` : ''}
+        </div>`;
+      } else if (!r.consReal) {
+        consCompare = `<div style="margin-top:8px;font-size:12px;color:var(--warning);">⚠️ Sin consumo real — falta SOC o km o batería neta del coche</div>`;
+      }
+      return `<div class="card" onclick="editTrip('${r.id}')" style="cursor:pointer;">
+        <div class="card-header">
+          <div><span class="tag tag-trip">Trayecto</span></div>
+          <span style="font-size:13px;color:var(--text2)">${r.date || ''}</span>
+        </div>
+        <div class="card-meta">${getVehicleName(r.vehicleId)}${r.roadType?.length ? ' · ' + r.roadType.join(', ') : ''}</div>
+        <div class="card-stats">
+          ${km ? `<div class="card-stat"><div class="card-stat-label">Distancia</div><div class="card-stat-value">${km} km</div></div>` : ''}
+          ${r.consReal ? `<div class="card-stat"><div class="card-stat-label">Consumo real</div><div class="card-stat-value" style="color:var(--accent)">${r.consReal} <small>kWh/100</small></div></div>` : ''}
+          ${r.consDisplay ? `<div class="card-stat"><div class="card-stat-label">Consumo coche</div><div class="card-stat-value">${r.consDisplay} <small>kWh/100</small></div></div>` : ''}
+          ${(!isNaN(r.socStart) && !isNaN(r.socEnd)) ? `<div class="card-stat"><div class="card-stat-label">SOC</div><div class="card-stat-value">${r.socStart}% → ${r.socEnd}%</div></div>` : ''}
+        </div>
+        ${consCompare}
+        ${r.notes ? `<div class="card-meta" style="margin-top:8px;font-style:italic">${r.notes}</div>` : ''}
+        <div class="card-actions">
+          <button class="card-action-btn" onclick="event.stopPropagation();editTrip('${r.id}')" title="Editar">✏️</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();deleteRecord('trips','${r.id}','este trayecto')">🗑️</button>
+        </div>
+      </div>`;
+    }
+    if (r._type === 'charge') {
+      return `<div class="card" onclick="editCharge('${r.id}')" style="cursor:pointer;">
+        <div class="card-header">
+          <div><span class="tag tag-charge">Carga ${r.type || ''}</span></div>
+          <span style="font-size:13px;color:var(--text2)">${r.date || ''}</span>
+        </div>
+        <div class="card-meta">${getVehicleName(r.vehicleId)}${r.operator ? ' · ' + r.operator : ''}</div>
+        <div class="card-stats">
+          ${(r.socStart != null && r.socEnd != null) ? `<div class="card-stat"><div class="card-stat-label">SOC</div><div class="card-stat-value">${r.socStart}% → ${r.socEnd}%</div></div>` : ''}
+          ${r.kwh ? `<div class="card-stat"><div class="card-stat-label">Energía</div><div class="card-stat-value">${r.kwh} kWh</div></div>` : ''}
+          ${r.powerMax ? `<div class="card-stat"><div class="card-stat-label">Pot. máx</div><div class="card-stat-value">${r.powerMax} kW</div></div>` : ''}
+          ${r.time ? `<div class="card-stat"><div class="card-stat-label">Tiempo</div><div class="card-stat-value">${r.time} min</div></div>` : ''}
+        </div>
+        ${r.notes ? `<div class="card-meta" style="margin-top:8px;font-style:italic">${r.notes}</div>` : ''}
+        <div class="card-actions">
+          <button class="card-action-btn" onclick="event.stopPropagation();editCharge('${r.id}')" title="Editar">✏️</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();deleteRecord('charges','${r.id}','esta carga')">🗑️</button>
+        </div>
+      </div>`;
+    }
+    if (r._type === 'note') {
+      return `<div class="card" onclick="editNote('${r.id}')" style="cursor:pointer;">
+        <div class="card-header">
+          <div><span class="tag tag-note">Nota${r.category ? ' · ' + r.category : ''}</span></div>
+          <span style="font-size:13px;color:var(--text2)">${new Date(r.createdAt).toLocaleDateString('es-ES')}</span>
+        </div>
+        <div class="card-meta">${getVehicleName(r.vehicleId)}</div>
+        <div class="card-meta" style="margin-top:6px;white-space:pre-line">${r.text}</div>
+        <div class="card-actions">
+          <button class="card-action-btn" onclick="event.stopPropagation();editNote('${r.id}')" title="Editar">✏️</button>
+          <button class="card-action-btn" onclick="event.stopPropagation();deleteRecord('notes','${r.id}','esta nota')">🗑️</button>
+        </div>
+      </div>`;
+    }
+  }).join('');
+}
+
+function renderPhotos() {
+  const vehicles = getData('vehicles');
+  const photos = getData('photos');
+
+  const filterContainer = document.getElementById('photosVehicleSelect');
+  const currentPhotoFilter = document.getElementById('photosFilter')?.value || 'all';
+  if (vehicles.length > 0) {
+    filterContainer.innerHTML = `<div style="display:flex;gap:8px;align-items:center">
+      <select class="form-select" id="photosFilter" onchange="renderPhotos()" style="flex:1">
+        <option value="all"${currentPhotoFilter === 'all' ? ' selected' : ''}>Todos los vehículos</option>
+        ${vehicles.map(v => `<option value="${v.id}"${currentPhotoFilter === v.id ? ' selected' : ''}>${v.brand} ${v.model}</option>`).join('')}
+      </select>
+      <button class="btn-secondary" style="width:auto;padding:10px 16px;" onclick="openModal('modalPhoto')">📸 Añadir</button>
+    </div>`;
+  }
+
+  const filter = document.getElementById('photosFilter')?.value || 'all';
+  const filtered = photos.filter(p => filter === 'all' || p.vehicleId === filter)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const container = document.getElementById('photosList');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg><p>Sin fotos aún.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = `<div class="photo-grid">
+    ${filtered.map(p => `
+      <div class="photo-thumb">
+        <img src="${p.data}" alt="${p.caption}" loading="lazy">
+        <button class="photo-delete" onclick="deleteRecord('photos','${p.id}','esta foto')">×</button>
+      </div>
+    `).join('')}
+  </div>
+  ${filtered.filter(p => p.caption).map(p => `
+    <div style="font-size:12px;color:var(--text2);margin-top:4px;">📷 ${p.caption} <span style="opacity:0.5">— ${getVehicleName(p.vehicleId)}</span></div>
+  `).join('')}`;
+}
+
+function renderSummary() {
+  const vehicles = getData('vehicles');
+  const filterContainer = document.getElementById('summaryVehicleSelect');
+  if (vehicles.length === 0) return;
+
+  const currentSummaryFilter = document.getElementById('summaryFilter')?.value || vehicles[0]?.id;
+  filterContainer.innerHTML = `<select class="form-select" id="summaryFilter" onchange="renderSummary()">
+    ${vehicles.map(v => `<option value="${v.id}"${currentSummaryFilter === v.id ? ' selected' : ''}>${v.brand} ${v.model}</option>`).join('')}
+  </select>`;
+
+  const vid = document.getElementById('summaryFilter')?.value || vehicles[0]?.id;
+  const v = vehicles.find(x => x.id === vid);
+  const trips = getData('trips').filter(t => t.vehicleId === vid);
+  const charges = getData('charges').filter(c => c.vehicleId === vid);
+  const notes = getData('notes').filter(n => n.vehicleId === vid);
+  const photos = getData('photos').filter(p => p.vehicleId === vid);
+
+  const totalKm = trips.reduce((s, t) => s + ((t.kmEnd && t.kmStart) ? t.kmEnd - t.kmStart : 0), 0);
+  const realConsValues = trips.filter(t => t.consReal).map(t => t.consReal);
+  const avgConsReal = realConsValues.length ? (realConsValues.reduce((a, b) => a + b, 0) / realConsValues.length).toFixed(1) : '-';
+  const displayConsValues = trips.filter(t => t.consDisplay).map(t => t.consDisplay);
+  const avgConsDisplay = displayConsValues.length ? (displayConsValues.reduce((a, b) => a + b, 0) / displayConsValues.length).toFixed(1) : '-';
+  const totalKwhCharged = charges.reduce((s, c) => s + (c.kwh || 0), 0);
+  const maxPower = charges.reduce((m, c) => Math.max(m, c.powerMax || 0), 0);
+
+  const container = document.getElementById('summaryContent');
+  container.innerHTML = `
+    <div class="card" style="border-color: var(--accent); border-width: 2px;">
+      <div class="card-title">${v.brand} ${v.model}</div>
+      <div class="card-meta" style="margin-top:4px;">
+        ${v.battNet ? `${v.battNet} kWh` : ''}${v.soh ? ` · SOH ${v.soh}%` : ''}${v.km ? ` · ${v.km.toLocaleString('es-ES')} km` : ''}
+        ${v.powerCV ? `<br>${v.powerCV} CV` : ''}
+        ${v.wltp ? ` · WLTP: ${v.wltp} kWh/100km` : ''}
+      </div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-value">${trips.length}</div>
+        <div class="summary-label">Trayectos</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${totalKm.toLocaleString('es-ES')}</div>
+        <div class="summary-label">Km totales</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${avgConsReal}</div>
+        <div class="summary-label">kWh/100 real</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${avgConsDisplay}</div>
+        <div class="summary-label">kWh/100 coche</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${charges.length}</div>
+        <div class="summary-label">Cargas</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${totalKwhCharged.toFixed(1)}</div>
+        <div class="summary-label">kWh cargados</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${maxPower || '-'}</div>
+        <div class="summary-label">kW pico</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-value">${notes.length + photos.length}</div>
+        <div class="summary-label">Notas + Fotos</div>
+      </div>
+    </div>
+    ${realConsValues.length > 0 && displayConsValues.length > 0 ? `
+    <div class="card">
+      <div class="card-title" style="font-size:14px;margin-bottom:8px;">Desviación consumo</div>
+      <div class="card-meta">
+        Media coche: ${avgConsDisplay} kWh/100km<br>
+        Media real: ${avgConsReal} kWh/100km<br>
+        <strong style="color:${parseFloat(avgConsReal) > parseFloat(avgConsDisplay) ? 'var(--danger)' : 'var(--accent)'}">
+          El coche ${parseFloat(avgConsReal) > parseFloat(avgConsDisplay) ? 'infraestima' : 'sobreestima'} un ${Math.abs(((parseFloat(avgConsReal) - parseFloat(avgConsDisplay)) / parseFloat(avgConsDisplay)) * 100).toFixed(1)}%
+        </strong>
+        ${v.wltp ? `<br><br>WLTP homologado: ${v.wltp} kWh/100km<br>
+        <strong style="color:${parseFloat(avgConsReal) > v.wltp ? 'var(--danger)' : 'var(--accent)'}">
+          Real vs WLTP: ${parseFloat(avgConsReal) > v.wltp ? '+' : ''}${((parseFloat(avgConsReal) - v.wltp) / v.wltp * 100).toFixed(1)}%
+        </strong>` : ''}
+      </div>
+    </div>` : ''}
+  `;
+}
+
+function refreshAll() {
+  renderVehicles();
+  renderLog();
+  renderPhotos();
+  renderSummary();
+}
+
+// Init - load from Supabase
+loadAll();
+
+// ========== CHARGE kWh AUTO-CALC ==========
+let cKwhManual = false; // track if user typed kWh manually
+
+document.getElementById('cKwh').addEventListener('input', function() {
+  cKwhManual = true;
+});
+
+function autoCalcChargeKwh() {
+  if (cKwhManual) return;
+  const vehicleId = document.getElementById('cVehicle').value;
+  const socStart = parseFloat(document.getElementById('cSOCstart').value);
+  const socEnd = parseFloat(document.getElementById('cSOCend').value);
+  if (!vehicleId || isNaN(socStart) || isNaN(socEnd) || socEnd <= socStart) return;
+  const vehicle = getData('vehicles').find(v => v.id === vehicleId);
+  if (!vehicle || !vehicle.battNet) return;
+  const kwh = vehicle.battNet * (socEnd - socStart) / 100;
+  document.getElementById('cKwh').value = Math.round(kwh * 10) / 10;
+  document.getElementById('cKwh').style.borderColor = 'var(--accent)';
+}
+
+document.getElementById('cSOCstart').addEventListener('input', autoCalcChargeKwh);
+document.getElementById('cSOCend').addEventListener('input', autoCalcChargeKwh);
+document.getElementById('cVehicle').addEventListener('change', autoCalcChargeKwh);
+
+// Reset manual flag when opening charge modal fresh
+const origOpenModal = openModal;
+openModal = function(id) {
+  origOpenModal(id);
+  if (id === 'modalCharge' && !editingId) {
+    cKwhManual = false;
+    document.getElementById('cKwh').style.borderColor = '';
+  }
+};
+</script>
+</body>
+</html>
