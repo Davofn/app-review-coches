@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dfcars-test-v1';
+const CACHE_NAME = 'app-review.coches v1';
 const ASSETS = [
   './',
   './index.html',
